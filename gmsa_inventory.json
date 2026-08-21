@@ -1,0 +1,50 @@
+{
+  "domain": "corp.example.test",
+  "generated_from": "synthetic-lab-data",
+  "collection_notes": "Metadata-only export. No passwords, KDS root keys, or NTDS.DIT data are present.",
+  "accounts": [
+    {
+      "sam_account_name": "svc-web$",
+      "distinguished_name": "CN=svc-web,CN=Managed Service Accounts,DC=corp,DC=example,DC=test",
+      "enabled": true,
+      "description": "Web tier application identity",
+      "owner": "Platform Engineering",
+      "service_principal_names": ["HTTP/web01.corp.example.test"],
+      "password_rotation_days": 30,
+      "principals_allowed": [
+        {"name": "WEB01$", "type": "computer", "is_privileged": false},
+        {"name": "WEB02$", "type": "computer", "is_privileged": false}
+      ]
+    },
+    {
+      "sam_account_name": "svc-backup$",
+      "distinguished_name": "CN=svc-backup,CN=Managed Service Accounts,DC=corp,DC=example,DC=test",
+      "enabled": true,
+      "description": "Synthetic backup service account for testing",
+      "owner": "Backup Operations",
+      "service_principal_names": ["HOST/backup01.corp.example.test"],
+      "password_rotation_days": 45,
+      "principals_allowed": [
+        {"name": "Backup Operators", "type": "group", "is_privileged": true}
+      ]
+    },
+    {
+      "sam_account_name": "svc-legacy$",
+      "distinguished_name": "CN=svc-legacy,CN=Managed Service Accounts,DC=corp,DC=example,DC=test",
+      "enabled": true,
+      "description": "Synthetic legacy identity",
+      "service_principal_names": [],
+      "password_rotation_days": 30,
+      "principals_allowed": ["Authenticated Users"]
+    },
+    {
+      "sam_account_name": "svc-disabled$",
+      "distinguished_name": "CN=svc-disabled,CN=Managed Service Accounts,DC=corp,DC=example,DC=test",
+      "enabled": false,
+      "description": "Disabled synthetic account pending retirement",
+      "service_principal_names": [],
+      "password_rotation_days": 30,
+      "principals_allowed": []
+    }
+  ]
+}

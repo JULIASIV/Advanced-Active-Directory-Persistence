@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gmsa-guard"
+version = "0.1.0"
+description = "Defensive auditing and detection for Active Directory group Managed Service Accounts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manus AI" }]
+keywords = ["active-directory", "gmsa", "detection", "forensics", "blue-team"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+gmsa-guard = "gmsa_guard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gmsa_guard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
